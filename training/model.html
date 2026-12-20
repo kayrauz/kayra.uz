@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inside the model · Kayra Uz</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/model.css">
+  <script type="module" src="/model.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="/"><svg viewBox="0 0 20 20"><path d="M17 10H3m6-6-6 6 6 6"/></svg>Kayra Uz</a>
+      <a href="/kayra.safetensors" download>Download weights<svg viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></a>
+    </header>
+    <div id="status" role="status">Loading training history…</div>
+    <noscript>Enable JavaScript to explore the model.</noscript>
+    <div id="demo" hidden>
+      <section>
+        <h1>Inside the model</h1>
+        <p>I trained a network to memorize this site. Layer 1 encodes the URL and byte position. Layer 2 combines those signals to predict eight bits.</p>
+      </section>
+      <div class="tools">
+        <div id="network" role="group" aria-label="Select a hidden layer to inspect" aria-describedby="legend">
+          <button id="first" aria-pressed="true" aria-controls="neurons">Layer 1</button>
+          <button id="second" aria-pressed="false" aria-controls="neurons">Layer 2</button>
+          <span>8 bits</span>
+          <canvas id="paths" aria-hidden="true"></canvas>
+          <div id="legend"></div>
+        </div>
+        <output id="value" aria-live="off"></output>
+        <div class="views" aria-label="Visualization" role="group">
+          <button id="swarm" aria-pressed="true" aria-label="Swarm" title="Swarm"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" stroke-dasharray="4 1.5"/><circle cx="10" cy="10" r="2"/></svg></button>
+          <button id="grid" aria-pressed="false" aria-label="Grid" title="Grid"><svg viewBox="0 0 20 20"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h5v5h-5z"/></svg></button>
+        </div>
+      </div>
+      <div class="stage">
+        <canvas id="neurons" tabindex="0" role="slider" aria-label="Neuron" aria-valuemin="1" aria-describedby="hint" aria-controls="inspector"></canvas>
+        <div id="magnet" hidden>
+          <div id="probe"><div id="preview" role="tooltip" hidden></div></div>
+        </div>
+        <aside id="inspector" aria-label="Neuron activity" hidden>
+          <button id="dismiss" aria-label="Close neuron details">×</button>
+          <div id="identity"></div>
+          <div id="response" role="status"></div>
+          <canvas id="trace" width="420" height="56" role="img" aria-label="Activation across nearby bytes, current byte in white"></canvas>
+          <div id="range"></div>
+          <button id="peak"></button>
+        </aside>
+      </div>
+      <div id="hint"><span>Hover inside the orb to slow down. </span>Select a neuron to pin its activity.</div>
+      <div class="stream">
+        <code id="prefix"></code><mark id="symbol"></mark><code id="suffix"></code>
+        <code id="bits"></code>
+      </div>
+      <div class="controls">
+        <button id="play" aria-label="Play"><svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z"/></svg></button>
+        <div>
+          <label for="byte">Byte <span id="position"></span></label>
+          <input id="byte" type="range" min="1">
+        </div>
+        <div>
+          <label for="step">Training step <span id="iteration"></span> <span id="score"></span></label>
+          <input id="step" type="range" min="0">
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
