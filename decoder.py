@@ -6,6 +6,7 @@ from safetensors import safe_open
 from torch import nn
 
 CHECKPOINT = Path(__file__).with_name('kayra.safetensors')
+SOURCE = CHECKPOINT.parent / 'training'
 ROUTES = (
     '/', '/style.css', '/name.js', '/favicon.svg',
     '/model', '/model.css', '/model.js', '/renderer.js', '/diagram.js', '/snapshots.js',
@@ -14,6 +15,14 @@ FREQUENCIES = 256
 BITS = 8
 HIDDEN = 256
 GROUPS = 8
+
+
+def source_name(route):
+    if route == '/':
+        return 'index.html'
+    if route == '/model':
+        return 'model.html'
+    return route[1:]
 
 
 def network():

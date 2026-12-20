@@ -41,3 +41,9 @@ python serve.py
 Stop any running server before restarting it. Training replaces the checkpoint only after the saved model reconstructs every file byte for byte. If the network fails to converge, the previous checkpoint stays in place. Larger sites may need more capacity.
 
 The checkpoint is much larger than the files it memorizes. This is an experiment in representation, not a compression scheme.
+
+## Deploy on Cloudflare Pages
+
+Use Python 3.12, `python build.py` as the build command and `dist` as the output directory. Install `requirements.txt` before building. The build runs the same decoder as the local server and exports the verified routes, including the explorer data and checkpoint download. Cloudflare serves those files without running PyTorch on each request.
+
+To update the site, commit the new checkpoint alongside the edited training files. The build does not retrain the network.

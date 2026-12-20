@@ -6,9 +6,7 @@ import torch
 from safetensors.torch import save_file
 from torch.nn.functional import binary_cross_entropy_with_logits
 
-from decoder import BITS, CHECKPOINT, ROUTES, coordinates, decode, network
-
-SOURCE = CHECKPOINT.parent / 'training'
+from decoder import BITS, CHECKPOINT, ROUTES, SOURCE, coordinates, decode, network, source_name
 MAX_STEPS = 5000
 MIN_MARGIN = 1.0
 
@@ -45,8 +43,7 @@ def train(pages):
 
 def main():
     torch.set_num_threads(4)
-    filenames = {'/': 'index.html', '/model': 'model.html'}
-    pages = {route: (SOURCE / filenames.get(route, route[1:])).read_bytes() for route in ROUTES}
+    pages = {route: (SOURCE / source_name(route)).read_bytes() for route in ROUTES}
     weights, steps = train(pages)
     metadata = {'steps': ','.join(map(str, steps))}
     for route, data in pages.items():
