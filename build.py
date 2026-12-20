@@ -8,7 +8,10 @@ from serve import DOWNLOAD, resources
 
 OUTPUT = Path(__file__).with_name('dist')
 MAX_FILE_SIZE = 25 * 1024 * 1024
-HEADERS = f'''/history
+# Keep the edge from rewriting the public mailto link or injecting a decoder script.
+HEADERS = f'''/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/history
   Content-Type: application/json
 /activations/*
   Content-Type: application/octet-stream
@@ -41,7 +44,7 @@ def build():
         # Pages otherwise returns the homepage for missing activation files.
         (staging / '404.html').write_text('<!doctype html><title>Not found</title><a href="/">Kayra Uz</a>')
         if OUTPUT.exists():
-            if not (OUTPUT / '_headers').is_file() or (OUTPUT / '_headers').read_text() != HEADERS:
+            if not (OUTPUT / '_headers').is_file() or not (OUTPUT / DOWNLOAD[1:]).is_file():
                 raise FileExistsError(f'Refusing to replace unrecognized {OUTPUT}')
             OUTPUT.rename(Path(tmp) / 'previous')
         staging.rename(OUTPUT)
