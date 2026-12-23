@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -8,6 +9,8 @@ from serve import DOWNLOAD, resources
 
 OUTPUT = Path(__file__).with_name('dist')
 MAX_FILE_SIZE = 25 * 1024 * 1024
+# Search engines fetch this file to confirm who submitted a URL. Keep the key out of the repo.
+INDEXNOW_KEY = os.environ.get('INDEXNOW_KEY')
 # Keep the edge from rewriting the public mailto link or injecting a decoder script.
 HEADERS = f'''/
   Cache-Control: public, max-age=0, must-revalidate, no-transform
@@ -41,6 +44,8 @@ def build():
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
         (staging / '_headers').write_text(HEADERS)
+        if INDEXNOW_KEY:
+            (staging / f'{INDEXNOW_KEY}.txt').write_text(INDEXNOW_KEY)
         # Pages otherwise returns the homepage for missing activation files.
         (staging / '404.html').write_text('<!doctype html><title>Not found</title><a href="/">Kayra Uz</a>')
         if OUTPUT.exists():

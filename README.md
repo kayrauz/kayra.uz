@@ -47,3 +47,5 @@ The checkpoint is much larger than the files it memorizes. This is an experiment
 Use Python 3.12, `python build.py` as the build command and `dist` as the output directory. Install `requirements.txt` before building. The build runs the same decoder as the local server and exports the verified routes, including the explorer data and checkpoint download. Cloudflare serves those files without running PyTorch on each request.
 
 To update the site, commit the new checkpoint alongside the edited training files. The build does not retrain the network.
+
+Set `INDEXNOW_KEY` in the build environment to publish the key file that Bing and other [IndexNow](https://www.indexnow.org/documentation) search engines use to verify submitted URLs. The build skips the file when the variable is missing.
