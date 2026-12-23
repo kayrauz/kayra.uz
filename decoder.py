@@ -8,7 +8,7 @@ from torch import nn
 CHECKPOINT = Path(__file__).with_name('kayra.safetensors')
 SOURCE = CHECKPOINT.parent / 'training'
 ROUTES = (
-    '/', '/style.css', '/name.js', '/favicon.svg',
+    '/', '/style.css', '/name.js', '/favicon.svg', '/robots.txt', '/sitemap.xml',
     '/model', '/model.css', '/model.js', '/renderer.js', '/diagram.js', '/snapshots.js',
 )
 FREQUENCIES = 256

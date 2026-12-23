@@ -11,7 +11,10 @@ DOWNLOAD = '/' + CHECKPOINT.name
 
 def resources():
     pages, history = decode()
-    types = {'css': 'text/css', 'js': 'text/javascript', 'svg': 'image/svg+xml'}
+    types = {
+        'css': 'text/css', 'js': 'text/javascript', 'svg': 'image/svg+xml',
+        'txt': 'text/plain', 'xml': 'application/xml',
+    }
     files = {}
     for route, data in pages.items():
         mime = types.get(route.rsplit('.', 1)[-1], 'text/html')
